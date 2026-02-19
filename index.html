@@ -1,1165 +1,1066 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vila do Chapéu | Dashboard Executivo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <style>
-        :root {
-            --gold-dark: #B8860B;
-            --gold-medium: #DAA520;
-            --gold-light: #FFD700;
-            --gold-pale: #F4E4BC;
-            --black-deep: #0D0D0D;
-            --black-medium: #1A1A1A;
-            --black-light: #2A2A2A;
-            --gray-dark: #3A3A3A;
-            --gray-medium: #5A5A5A;
-            --gray-light: #8A8A8A;
-            --cream: #F5F0E8;
-            --white: #FFFFFF;
-            --green: #00C49F;
-            --red: #FF6B6B;
-            --gradient-gold: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--black-deep);
-            color: var(--cream);
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-
-        /* Header */
-        .header {
-            background: linear-gradient(180deg, var(--black-medium) 0%, var(--black-deep) 100%);
-            border-bottom: 1px solid var(--gold-dark);
-            padding: 1.5rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-        }
-
-        .header-content {
-            max-width: 1600px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .logo {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-title {
-            font-size: 2rem;
-            font-weight: 800;
-            background: var(--gradient-gold);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -0.02em;
-        }
-
-        .logo-subtitle {
-            font-size: 0.875rem;
-            color: var(--gray-light);
-            font-weight: 400;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .header-info {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .header-badge {
-            background: rgba(184, 134, 11, 0.15);
-            border: 1px solid var(--gold-dark);
-            padding: 0.5rem 1rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            color: var(--gold-light);
-            font-weight: 500;
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Filter Section */
-        .filter-section {
-            background: var(--black-medium);
-            border: 1px solid var(--gray-dark);
-            border-radius: 16px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-label {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.875rem;
-            color: var(--gray-light);
-            font-weight: 500;
-        }
-
-        .filter-label i {
-            color: var(--gold-medium);
-        }
-
-        .range-container {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .range-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 6px;
-            background: var(--gray-dark);
-            border-radius: 3px;
-            outline: none;
-            cursor: pointer;
-        }
-
-        .range-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            background: var(--gradient-gold);
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 2px 10px rgba(218, 165, 32, 0.4);
-            transition: transform 0.2s;
-        }
-
-        .range-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.1);
-        }
-
-        .range-slider::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            background: var(--gradient-gold);
-            border-radius: 50%;
-            cursor: pointer;
-            border: none;
-        }
-
-        .range-values {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 0.5rem;
-            font-size: 0.75rem;
-            color: var(--gray-light);
-        }
-
-        .range-current {
-            background: var(--gold-dark);
-            color: var(--black-deep);
-            padding: 0.25rem 0.75rem;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.875rem;
-        }
-
-        /* KPI Grid */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .kpi-card {
-            background: linear-gradient(145deg, var(--black-medium) 0%, var(--black-light) 100%);
-            border: 1px solid var(--gray-dark);
-            border-radius: 20px;
-            padding: 1.75rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .kpi-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--gradient-gold);
-        }
-
-        .kpi-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--gold-dark);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(218, 165, 32, 0.1);
-        }
-
-        .kpi-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(218, 165, 32, 0.1);
-            border: 1px solid var(--gold-dark);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-        }
-
-        .kpi-icon i {
-            width: 24px;
-            height: 24px;
-            color: var(--gold-light);
-        }
-
-        .kpi-value {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 0.25rem;
-            letter-spacing: -0.02em;
-        }
-
-        .kpi-label {
-            font-size: 0.875rem;
-            color: var(--gray-light);
-            font-weight: 500;
-        }
-
-        /* Charts Grid */
-        .charts-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        @media (max-width: 1200px) {
-            .charts-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .chart-card {
-            background: linear-gradient(145deg, var(--black-medium) 0%, var(--black-light) 100%);
-            border: 1px solid var(--gray-dark);
-            border-radius: 20px;
-            padding: 1.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .chart-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--gradient-gold);
-            opacity: 0.5;
-        }
-
-        .chart-card.full-width {
-            grid-column: span 2;
-        }
-
-        @media (max-width: 1200px) {
-            .chart-card.full-width {
-                grid-column: span 1;
-            }
-        }
-
-        .chart-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .chart-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--cream);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .chart-title i {
-            color: var(--gold-medium);
-            width: 20px;
-            height: 20px;
-        }
-
-        .chart-legend {
-            display: flex;
-            gap: 1rem;
-            font-size: 0.75rem;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--gray-light);
-        }
-
-        .legend-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        .chart-container {
-            position: relative;
-            height: 300px;
-        }
-
-        .chart-container.small {
-            height: 250px;
-        }
-
-        /* Analysis Section */
-        .analysis-section {
-            margin-bottom: 2rem;
-        }
-
-        .section-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--cream);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .section-title i {
-            color: var(--gold-medium);
-        }
-
-        .analysis-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .analysis-card {
-            background: linear-gradient(145deg, var(--black-medium) 0%, rgba(184, 134, 11, 0.05) 100%);
-            border: 1px solid var(--gray-dark);
-            border-radius: 16px;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .analysis-card:hover {
-            border-color: var(--gold-dark);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .analysis-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .analysis-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(218, 165, 32, 0.15);
-            border: 1px solid var(--gold-dark);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .analysis-icon i {
-            width: 20px;
-            height: 20px;
-            color: var(--gold-light);
-        }
-
-        .analysis-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--cream);
-        }
-
-        .analysis-content {
-            color: var(--gray-light);
-            font-size: 0.875rem;
-            line-height: 1.7;
-        }
-
-        .analysis-highlight {
-            color: var(--gold-light);
-            font-weight: 600;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--gray-dark);
-            margin-top: 2rem;
-        }
-
-        .footer-text {
-            font-size: 0.875rem;
-            color: var(--gray-light);
-        }
-
-        .footer-brand {
-            color: var(--gold-medium);
-            font-weight: 600;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
-            }
-
-            .header {
-                padding: 1rem;
-            }
-
-            .logo-title {
-                font-size: 1.5rem;
-            }
-
-            .kpi-value {
-                font-size: 1.5rem;
-            }
-
-            .filter-section {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .chart-container {
-                height: 250px;
-            }
-        }
-
-        /* Glassmorphism effects */
-        .glass {
-            background: rgba(26, 26, 26, 0.8);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .kpi-card, .chart-card, .analysis-card {
-            animation: fadeInUp 0.6s ease forwards;
-        }
-
-        .kpi-card:nth-child(1) { animation-delay: 0.1s; }
-        .kpi-card:nth-child(2) { animation-delay: 0.15s; }
-        .kpi-card:nth-child(3) { animation-delay: 0.2s; }
-        .kpi-card:nth-child(4) { animation-delay: 0.25s; }
-        .kpi-card:nth-child(5) { animation-delay: 0.3s; }
-        .kpi-card:nth-child(6) { animation-delay: 0.35s; }
-
-        /* Tooltip styling for Chart.js */
-        .chartjs-tooltip {
-            background: var(--black-medium) !important;
-            border: 1px solid var(--gold-dark) !important;
-            border-radius: 8px !important;
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Vila do Chapéu — Dashboard BI | Monte Dourado</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --gold: #DAA520;
+    --gold-light: #FFD700;
+    --gold-dim: #B8860B;
+    --gold-muted: rgba(218,165,32,0.15);
+    --bg: #0A0A0A;
+    --bg2: #111111;
+    --bg3: #1A1A1A;
+    --bg4: #222222;
+    --border: rgba(218,165,32,0.2);
+    --border-strong: rgba(218,165,32,0.5);
+    --text: #F5F0E8;
+    --text-dim: #9A9080;
+    --text-muted: #5A5040;
+    --green: #00C49F;
+    --red: #FF6B6B;
+    --blue: #60A5FA;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.6);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0A0A0A 0%, #1A1400 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+  }
+  .logo-text h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+  .logo-text p {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-muted);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* HERO STRIP */
+  .hero {
+    background: linear-gradient(135deg, #0F0E00 0%, #1A1400 50%, #0F0A00 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-left h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-left p {
+    color: var(--text-dim);
+    margin-top: 4px;
+    font-size: 0.9rem;
+  }
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .pill.green { background: rgba(0,196,159,0.1); border-color: rgba(0,196,159,0.3); color: var(--green); }
+  .pill.gold { background: var(--gold-muted); border-color: var(--border); color: var(--gold); }
+  .pill.blue { background: rgba(96,165,250,0.1); border-color: rgba(96,165,250,0.3); color: var(--blue); }
+
+  /* KPI CARDS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .kpi-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold-light));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 32px rgba(218,165,32,0.15);
+  }
+  .kpi-card:hover::before { opacity: 1; }
+  .kpi-card .kpi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .kpi-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gold-muted);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+  }
+  .kpi-card .kpi-label {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+  .kpi-card .kpi-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .kpi-card .kpi-sub {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+  .kpi-card.highlight .kpi-value { color: var(--gold-light); }
+  .kpi-card.highlight-green .kpi-value { color: var(--green); }
+
+  /* SECTION */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+  .section-title h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .section-title .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CHART CARDS */
+  .chart-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .chart-grid-1 {
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .chart-grid-2 { grid-template-columns: 1fr; }
+  }
+  .chart-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-card .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .chart-card .card-title i { color: var(--gold); }
+  .chart-card .card-sub {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 1.2rem;
+  }
+  .chart-wrap { position: relative; }
+
+  /* FILTER */
+  .filter-bar {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .filter-bar label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-bar select {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .filter-bar select:focus { border-color: var(--gold); }
+  .filter-bar .btn-reset {
+    background: var(--gold-muted);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-bar .btn-reset:hover { background: rgba(218,165,32,0.25); }
+
+  /* ANALYSIS CARDS */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .analysis-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    display: flex;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .analysis-card:hover { border-color: var(--border-strong); }
+  .analysis-card .a-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .a-icon.gold { background: var(--gold-muted); color: var(--gold); }
+  .a-icon.green { background: rgba(0,196,159,0.1); color: var(--green); }
+  .a-icon.red { background: rgba(255,107,107,0.1); color: var(--red); }
+  .a-icon.blue { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .analysis-card .a-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .analysis-card .a-text {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .analysis-card .a-text strong { color: var(--text); }
+
+  /* TERRENOS TABLE */
+  .terrenos-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .terrenos-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .terrenos-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(218,165,32,0.08);
+    color: var(--text);
+  }
+  .terrenos-table tr:last-child td { border-bottom: none; }
+  .terrenos-table tr:hover td { background: var(--gold-muted); }
+  .terrenos-table .val { font-weight: 600; color: var(--gold-light); }
+  .terrenos-table .area-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .terrenos-table .bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .terrenos-table .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold-light));
+    border-radius: 3px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    margin-top: 2rem;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* TOOLTIP CUSTOM */
+  .chart-tooltip-value { font-weight: 700; }
+
+  /* ANNOT */
+  .annot-jan24 {
+    background: rgba(218,165,32,0.12);
+    border: 1px solid rgba(218,165,32,0.4);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 0.8rem;
+  }
+
+  /* WATERMARK */
+  .wm {
+    position: fixed;
+    bottom: 1rem;
+    right: 1.5rem;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
 </head>
 <body>
-    <header class="header glass">
-        <div class="header-content">
-            <div class="logo">
-                <div class="logo-title">Vila do Chapéu</div>
-                <div class="logo-subtitle">Monte Dourado Incorporações</div>
-            </div>
-            <div class="header-info">
-                <div class="header-badge">
-                    <span>Dashboard Executivo</span>
-                </div>
-            </div>
-        </div>
-    </header>
 
-    <main class="container">
-        <!-- Filter Section -->
-        <section class="filter-section">
-            <div class="filter-label">
-                <i data-lucide="calendar-range"></i>
-                <span>Período de Análise</span>
-            </div>
-            <div class="range-container">
-                <input type="range" class="range-slider" id="yearFilter" min="2020" max="2030" value="2030">
-                <div class="range-values">
-                    <span>2020</span>
-                    <span class="range-current" id="currentYear">Até 2030</span>
-                    <span>2030</span>
-                </div>
-            </div>
-        </section>
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon"><i data-lucide="building-2" style="width:20px;height:20px"></i></div>
+      <div class="logo-text">
+        <h1>Vila do Chapéu</h1>
+        <p>Monte Dourado Incorporações</p>
+      </div>
+    </div>
+    <div class="header-badge">
+      <i data-lucide="calendar" style="width:13px;height:13px"></i>
+      Jan/2020 — Dez/2030 &nbsp;·&nbsp; 132 Meses
+    </div>
+  </div>
+</header>
 
-        <!-- KPI Cards -->
-        <section class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-icon">
-                    <i data-lucide="building-2"></i>
-                </div>
-                <div class="kpi-value" id="kpi-vgv">R$ 61,37M</div>
-                <div class="kpi-label">VGV Total</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-icon">
-                    <i data-lucide="trending-up"></i>
-                </div>
-                <div class="kpi-value" id="kpi-lucro">R$ 22,15M</div>
-                <div class="kpi-label">Lucro Líquido</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-icon">
-                    <i data-lucide="percent"></i>
-                </div>
-                <div class="kpi-value" id="kpi-roi">51.526%</div>
-                <div class="kpi-label">ROI dos Sócios</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-icon">
-                    <i data-lucide="zap"></i>
-                </div>
-                <div class="kpi-value" id="kpi-multiplo">515x</div>
-                <div class="kpi-label">Múltiplo do Capital</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-icon">
-                    <i data-lucide="shield-alert"></i>
-                </div>
-                <div class="kpi-value" id="kpi-exposicao">R$ 42.997</div>
-                <div class="kpi-label">Exposição Máxima</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-icon">
-                    <i data-lucide="pie-chart"></i>
-                </div>
-                <div class="kpi-value" id="kpi-margem">57%</div>
-                <div class="kpi-label">Margem Líquida</div>
-            </div>
-        </section>
+<!-- MAIN -->
+<main class="main">
 
-        <!-- Charts -->
-        <section class="charts-grid">
-            <!-- Cash Flow Monthly -->
-            <div class="chart-card full-width">
-                <div class="chart-header">
-                    <div class="chart-title">
-                        <i data-lucide="bar-chart-3"></i>
-                        Fluxo de Caixa Mensal
-                    </div>
-                    <div class="chart-legend">
-                        <div class="legend-item">
-                            <div class="legend-dot" style="background: #00C49F;"></div>
-                            <span>Entradas</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-dot" style="background: #FF6B6B;"></div>
-                            <span>Saídas</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-dot" style="background: #DAA520;"></div>
-                            <span>Fluxo Líquido</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="chart-container">
-                    <canvas id="cashFlowChart"></canvas>
-                </div>
-            </div>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <h2>Dashboard de Viabilidade</h2>
+      <p>Análise completa do fluxo de caixa, ROI e indicadores de performance do empreendimento</p>
+    </div>
+    <div class="hero-pills">
+      <span class="pill green"><i data-lucide="trending-up" style="width:13px;height:13px"></i> 57% Margem</span>
+      <span class="pill gold"><i data-lucide="zap" style="width:13px;height:13px"></i> Múltiplo 515x</span>
+      <span class="pill blue"><i data-lucide="shield-check" style="width:13px;height:13px"></i> Autofinanciado</span>
+    </div>
+  </div>
 
-            <!-- Accumulated Cash Flow -->
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div class="chart-title">
-                        <i data-lucide="area-chart"></i>
-                        Fluxo de Caixa Acumulado
-                    </div>
-                </div>
-                <div class="chart-container">
-                    <canvas id="accumulatedChart"></canvas>
-                </div>
-            </div>
+  <!-- KPI CARDS -->
+  <div class="section-title">
+    <i data-lucide="layout-dashboard" style="color:var(--gold);width:16px;height:16px"></i>
+    <h3>Indicadores Chave</h3>
+    <div class="line"></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card highlight">
+      <div class="kpi-header">
+        <div class="kpi-icon"><i data-lucide="building-2" style="width:18px;height:18px"></i></div>
+      </div>
+      <div class="kpi-label">VGV Total</div>
+      <div class="kpi-value">R$ 61,37M</div>
+      <div class="kpi-sub">Receitas + Terreno Principal</div>
+    </div>
+    <div class="kpi-card highlight-green">
+      <div class="kpi-header">
+        <div class="kpi-icon" style="background:rgba(0,196,159,0.12);color:var(--green)"><i data-lucide="trending-up" style="width:18px;height:18px"></i></div>
+      </div>
+      <div class="kpi-label">Lucro Líquido</div>
+      <div class="kpi-value">R$ 22,15M</div>
+      <div class="kpi-sub">Margem de 57% sobre receitas</div>
+    </div>
+    <div class="kpi-card highlight">
+      <div class="kpi-header">
+        <div class="kpi-icon"><i data-lucide="percent" style="width:18px;height:18px"></i></div>
+      </div>
+      <div class="kpi-label">ROI dos Sócios</div>
+      <div class="kpi-value">51.526%</div>
+      <div class="kpi-sub">Lucro ÷ Capital próprio exposto</div>
+    </div>
+    <div class="kpi-card highlight">
+      <div class="kpi-header">
+        <div class="kpi-icon"><i data-lucide="zap" style="width:18px;height:18px"></i></div>
+      </div>
+      <div class="kpi-label">Múltiplo do Capital</div>
+      <div class="kpi-value">515x</div>
+      <div class="kpi-sub">R$1 investido retorna R$515</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <div class="kpi-icon" style="background:rgba(255,107,107,0.1);color:var(--red)"><i data-lucide="shield-alert" style="width:18px;height:18px"></i></div>
+      </div>
+      <div class="kpi-label">Exposição Máxima</div>
+      <div class="kpi-value" style="color:var(--red)">R$ 42.997</div>
+      <div class="kpi-sub">Pico negativo — Jul/2020</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <div class="kpi-icon" style="background:rgba(96,165,250,0.1);color:var(--blue)"><i data-lucide="pie-chart" style="width:18px;height:18px"></i></div>
+      </div>
+      <div class="kpi-label">Margem Líquida</div>
+      <div class="kpi-value" style="color:var(--blue)">57,0%</div>
+      <div class="kpi-sub">Sobre receitas totais</div>
+    </div>
+  </div>
 
-            <!-- VGV Composition -->
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div class="chart-title">
-                        <i data-lucide="pie-chart"></i>
-                        Composição do VGV
-                    </div>
-                </div>
-                <div class="chart-container">
-                    <canvas id="vgvChart"></canvas>
-                </div>
-            </div>
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <i data-lucide="sliders-horizontal" style="color:var(--gold);width:16px;height:16px"></i>
+    <label>De:
+      <select id="yearFrom"></select>
+    </label>
+    <label>Até:
+      <select id="yearTo"></select>
+    </label>
+    <button class="btn-reset" onclick="resetFilter()">Resetar</button>
+    <span style="font-size:0.75rem;color:var(--text-dim);margin-left:auto" id="filterInfo"></span>
+  </div>
 
-            <!-- Land Distribution -->
-            <div class="chart-card full-width">
-                <div class="chart-header">
-                    <div class="chart-title">
-                        <i data-lucide="land-plot"></i>
-                        Terrenos Distribuídos aos Sócios
-                    </div>
-                </div>
-                <div class="chart-container small">
-                    <canvas id="landChart"></canvas>
-                </div>
-            </div>
-        </section>
+  <!-- CHARTS ROW 1 -->
+  <div class="section-title">
+    <i data-lucide="bar-chart-2" style="color:var(--gold);width:16px;height:16px"></i>
+    <h3>Fluxo de Caixa</h3>
+    <div class="line"></div>
+  </div>
 
-        <!-- Analysis Section -->
-        <section class="analysis-section">
-            <h2 class="section-title">
-                <i data-lucide="sparkles"></i>
-                Análise do Investimento
-            </h2>
-            <div class="analysis-grid">
-                <div class="analysis-card">
-                    <div class="analysis-header">
-                        <div class="analysis-icon">
-                            <i data-lucide="shield-check"></i>
-                        </div>
-                        <div class="analysis-title">Capital Exposto</div>
-                    </div>
-                    <div class="analysis-content">
-                        A exposição máxima de capital foi de apenas <span class="analysis-highlight">R$ 42.997</span>,
-                        atingida em Jul/2020. Este valor mínimo se transformou em um lucro líquido de
-                        <span class="analysis-highlight">R$ 22,15 milhões</span>, demonstrando a extraordinária
-                        eficiência do capital empregado e a estruturação inteligente do fluxo de caixa do projeto.
-                    </div>
-                </div>
-                <div class="analysis-card">
-                    <div class="analysis-header">
-                        <div class="analysis-icon">
-                            <i data-lucide="refresh-cw"></i>
-                        </div>
-                        <div class="analysis-title">Autofinanciamento</div>
-                    </div>
-                    <div class="analysis-content">
-                        O projeto atingiu autofinanciamento em apenas <span class="analysis-highlight">6 meses</span>.
-                        A partir de Ago/2020, as receitas de vendas já superavam os custos operacionais,
-                        zerando a necessidade de novos aportes dos sócios e gerando caixa positivo
-                        para reinvestimento no próprio empreendimento.
-                    </div>
-                </div>
-                <div class="analysis-card">
-                    <div class="analysis-header">
-                        <div class="analysis-icon">
-                            <i data-lucide="map-pin"></i>
-                        </div>
-                        <div class="analysis-title">Distribuição de Terrenos</div>
-                    </div>
-                    <div class="analysis-content">
-                        Em Jan/2024, foram distribuídos <span class="analysis-highlight">14.559 m²</span> de terrenos
-                        avaliados em <span class="analysis-highlight">R$ 14,56 milhões</span>, incluindo áreas para
-                        hotel/casas no Morro (5.724 m²), zona comercial (3.735 m²), bangalôs (1.979 m²)
-                        e terrenos diretos aos sócios (3.120 m²).
-                    </div>
-                </div>
-                <div class="analysis-card">
-                    <div class="analysis-header">
-                        <div class="analysis-icon">
-                            <i data-lucide="rocket"></i>
-                        </div>
-                        <div class="analysis-title">TIR Extraordinária</div>
-                    </div>
-                    <div class="analysis-content">
-                        A Taxa Interna de Retorno de <span class="analysis-highlight">93% ao mês</span> reflete
-                        a combinação única de baixa exposição inicial, rápido payback e valorização excepcional
-                        dos ativos. O múltiplo de <span class="analysis-highlight">515x</span> sobre o capital
-                        exposto é um resultado raramente visto em empreendimentos imobiliários tradicionais.
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+  <div class="chart-grid-1">
+    <div class="chart-card">
+      <div class="card-title"><i data-lucide="bar-chart-3" style="width:16px;height:16px"></i> Entradas vs Saídas Mensais</div>
+      <div class="card-sub">Receitas e custos por período. Destaque em Jan/2024: reconhecimento dos terrenos distribuídos.</div>
+      <div class="annot-jan24"><i data-lucide="info" style="width:11px;height:11px"></i> Jan/2024: R$14,89M — terrenos distribuídos aos sócios</div>
+      <div class="chart-wrap" style="height:320px"><canvas id="chartFluxo"></canvas></div>
+    </div>
+  </div>
 
-    <footer class="footer">
-        <p class="footer-text">
-            Gerado por <span class="footer-brand">Alfred</span> ·
-            <span class="footer-brand">Monte Dourado Incorporações</span> · 2025
-        </p>
-    </footer>
+  <div class="chart-grid-1">
+    <div class="chart-card">
+      <div class="card-title"><i data-lucide="area-chart" style="width:16px;height:16px"></i> Fluxo de Caixa Acumulado</div>
+      <div class="card-sub">Evolução do caixa acumulado ao longo do projeto. Exposição máxima em Jul/2020 e payback em Ago/2020.</div>
+      <div class="chart-wrap" style="height:300px"><canvas id="chartAcumulado"></canvas></div>
+    </div>
+  </div>
 
-    <script>
-        // Data from viladochapeu_data.json
-        const DATA = {
-            labels: ["01/2020", "02/2020", "03/2020", "04/2020", "05/2020", "06/2020", "07/2020", "08/2020", "09/2020", "10/2020", "11/2020", "12/2020", "01/2021", "02/2021", "03/2021", "04/2021", "05/2021", "06/2021", "07/2021", "08/2021", "09/2021", "10/2021", "11/2021", "12/2021", "01/2022", "02/2022", "03/2022", "04/2022", "05/2022", "06/2022", "07/2022", "08/2022", "09/2022", "10/2022", "11/2022", "12/2022", "01/2023", "02/2023", "03/2023", "04/2023", "05/2023", "06/2023", "07/2023", "08/2023", "09/2023", "10/2023", "11/2023", "12/2023", "01/2024", "02/2024", "03/2024", "04/2024", "05/2024", "06/2024", "07/2024", "08/2024", "09/2024", "10/2024", "11/2024", "12/2024", "01/2025", "02/2025", "03/2025", "04/2025", "05/2025", "06/2025", "07/2025", "08/2025", "09/2025", "10/2025", "11/2025", "12/2025", "01/2026", "02/2026", "03/2026", "04/2026", "05/2026", "06/2026", "07/2026", "08/2026", "09/2026", "10/2026", "11/2026", "12/2026", "01/2027", "02/2027", "03/2027", "04/2027", "05/2027", "06/2027", "07/2027", "08/2027", "09/2027", "10/2027", "11/2027", "12/2027", "01/2028", "02/2028", "03/2028", "04/2028", "05/2028", "06/2028", "07/2028", "08/2028", "09/2028", "10/2028", "11/2028", "12/2028", "01/2029", "02/2029", "03/2029", "04/2029", "05/2029", "06/2029", "07/2029", "08/2029", "09/2029", "10/2029", "11/2029", "12/2029", "01/2030", "02/2030", "03/2030", "04/2030", "05/2030", "06/2030", "07/2030", "08/2030", "09/2030", "10/2030", "11/2030", "12/2030"],
-            entradas: [0, 60000, 0, 0, 0, 0, 0, 460172.37, 570407.77, 343464.02, 82665.81, 106557.36, 139925.79, 384100.56, 84605.19, 371490.79, 417495.55, 401216.55, 712697.64, 382581.51, 619807.78, 284648.84, 258178.84, 221674.1, 67235.96, 984344.93, 365268.16, 304676.08, 290490.59, 280446.89, 285800.41, 229477.87, 286778.18, 251851.82, 359622.44, 253040.85, 269861.78, 362722.47, 532328.55, 284988.53, 298874.26, 339987.21, 330937.46, 338495.5, 318631.73, 283233.09, 328575.06, 310166.12, 14891453.21, 461594.12, 431235.36, 304521.52, 348978.78, 374984.57, 314819.49, 323981.59, 315933.28, 337940.18, 465596.85, 331744.6, 280224.62, 434601.02, 286441.91, 272014.16, 308797.27, 451643.3, 278872.36, 288054.13, 247708.64, 212986.6, 188914.32, 175900.46, 202896.67, 239671.55, 173956.48, 171438.29, 139410.83, 118433.21, 106205.22, 96267.58, 91964.86, 91964.86, 86905.79, 83909.55, 106070.53, 98646.25, 84901.27, 81240.39, 70316.16, 64991.64, 61167.12, 57050.32, 59791.94, 55596.7, 51804.08, 47591.88, 41573.16, 22514.91, 16117.03, 12527.64, 12527.64, 12527.64, 9163.06, 5760.65, 5760.65, 5760.65, 5760.65, 5760.65, 20760.65, 5760.65, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 1338.58, 1338.58, 1338.58, 1338.58, 4740.99, 1338.58, 1338.58, 1338.58, 1338.58, 1338.58, 1338.58, 1338.58],
-            saidas: [0, -62100, -19021.35, -10993.7, -2093.7, -3756.79, -5031.5, -12429.26, -38320.43, -75795.57, -8568.3, -17540.71, -89150.98, -276571.73, -78213.72, -129509.83, -269207.78, -61635.71, -274707.02, -451105.58, -545664.48, -477930.35, -567505.96, -742554.49, -392843.24, -1265973.62, -492812.21, -498305.13, -379857.99, -281418.1, -281571.98, -247015.88, -150069.72, -203918.86, -297777.49, -225777.78, -332197.17, -318914.21, -417153.41, -229841.86, -323513.46, -321834, -213100.91, -239767.75, -370388.79, -570431.98, -506219.62, -472211.87, -328190.6, -296859.39, -254485.84, -266406.86, -224991.92, -204395.72, -111659.7, -166622.64, -172536.66, -141824.49, -117797.61, -160744.57, -142669.79, -132358.37, -132290.77, -68293.85, -45710.34, -231674.59, -27486.47, -56249.82, -25510.02, -20236.39, -22557.3, -20378.55, -13822.04, -6288.42, -6470.43, -6220.43, -6220.43, -6220.43, -6220.43, -6220.43, -6220.43, -5904.8, -6220.43, -6043.38, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, -315.63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            fluxo: [0, -2100, -19021.35, -10993.7, -2093.7, -3756.79, -5031.5, 447743.11, 532087.34, 267668.45, 74097.51, 89016.65, 50774.81, 107528.83, 6391.47, 241980.96, 148287.77, 339580.84, 437990.62, -68524.07, 74143.3, -193281.51, -309327.12, -520880.39, -325607.28, -281628.69, -127544.05, -193629.05, -89367.4, -971.21, 4228.43, -17538.01, 136708.46, 47932.96, 61844.95, 27263.07, -62335.39, 43808.26, 115175.14, 55146.67, -24639.2, 18153.21, 117836.55, 98727.75, -51757.06, -287198.89, -177644.56, -162045.75, 14563262.61, 164734.73, 176749.52, 38114.66, 123986.86, 170588.85, 203159.79, 157358.95, 143396.62, 196115.69, 347799.24, 171000.03, 137554.83, 302242.65, 154151.14, 203720.31, 263086.93, 219968.71, 251385.89, 231804.31, 222198.62, 192750.21, 166357.02, 155521.91, 189074.63, 233383.13, 167486.05, 165217.86, 133190.4, 112212.78, 99984.79, 90047.15, 85744.43, 86060.06, 80685.36, 77866.17, 105754.9, 98330.62, 84585.64, 80924.76, 70000.53, 64676.01, 60851.49, 56734.69, 59476.31, 55281.07, 51488.45, 47276.25, 41257.53, 22199.28, 15801.4, 12212.01, 12212.01, 12212.01, 8847.43, 5760.65, 5760.65, 5760.65, 5760.65, 5760.65, 20760.65, 5760.65, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 3468.98, 1338.58, 1338.58, 1338.58, 1338.58, 4740.99, 1338.58, 1338.58, 1338.58, 1338.58, 1338.58, 1338.58, 1338.58],
-            fluxoAcumulado: [0, -2100, -21121.35, -32115.05, -34208.75, -37965.54, -42997.04, 404746.07, 936833.41, 1204501.86, 1278599.37, 1367616.02, 1418390.83, 1525919.66, 1532311.13, 1774292.09, 1922579.86, 2262160.7, 2700151.32, 2631627.25, 2705770.55, 2512489.04, 2203161.92, 1682281.53, 1356674.25, 1075045.56, 947501.51, 753872.46, 664505.06, 663533.85, 667762.28, 650224.27, 786932.73, 834865.69, 896710.64, 923973.71, 861638.32, 905446.58, 1020621.72, 1075768.39, 1051129.19, 1069282.4, 1187118.95, 1285846.7, 1234089.64, 946890.75, 769246.19, 607200.44, 15170463.05, 15335197.78, 15511947.3, 15550061.96, 15674048.82, 15844637.67, 16047797.46, 16205156.41, 16348553.03, 16544668.72, 16892467.96, 17063467.99, 17201022.82, 17503265.47, 17657416.61, 17861136.92, 18124223.85, 18344192.56, 18595578.45, 18827382.76, 19049581.38, 19242331.59, 19408688.61, 19564210.52, 19753285.15, 19986668.28, 20154154.33, 20319372.19, 20452562.59, 20564775.37, 20664760.16, 20754807.31, 20840551.74, 20926611.8, 21007297.16, 21085163.33, 21190918.23, 21289248.85, 21373834.49, 21454759.25, 21524759.78, 21589435.79, 21650287.28, 21707021.97, 21766498.28, 21821779.35, 21873267.8, 21920544.05, 21961801.58, 21984000.86, 21999802.26, 22012014.27, 22024226.28, 22036438.29, 22045285.72, 22051046.37, 22056807.02, 22062567.67, 22068328.32, 22074088.97, 22094849.62, 22100610.27, 22104079.25, 22107548.23, 22111017.21, 22114486.19, 22117955.17, 22121424.15, 22124893.13, 22128362.11, 22131831.09, 22135300.07, 22136638.65, 22137977.23, 22139315.81, 22140654.39, 22145395.38, 22146733.96, 22148072.54, 22149411.12, 22150749.7, 22152088.28, 22153426.86, 22154765.44],
-            indicadores: {
-                vgv: 38867092.72,
-                vgvTerreno: 22500000,
-                vgvTotal: 61367092.72,
-                lucro: 22154765.44,
-                exposicaoMaxima: -42997.04,
-                custoTotal: 16712327.28,
-                receitaTotal: 38867092.72,
-                roi: 51526,
-                tirMensal: 93.4,
-                multiplo: 515,
-                margem: 57.0
-            },
-            terrenos: [
-                { nome: "Morro (Hotel/Casas)", area: 5724.85, valor: 5724850 },
-                { nome: "Comercial", area: 3735.97, valor: 3735970 },
-                { nome: "Bangalôs / Refúgio", area: 1979.54, valor: 1979540 },
-                { nome: "Terrenos Sócios", area: 3120.0, valor: 3120000 }
-            ]
-        };
+  <!-- CHARTS ROW 2 -->
+  <div class="section-title">
+    <i data-lucide="pie-chart" style="color:var(--gold);width:16px;height:16px"></i>
+    <h3>Composição & Distribuição</h3>
+    <div class="line"></div>
+  </div>
 
-        // Utility functions
-        function formatCurrency(value, compact = false) {
-            if (compact) {
-                if (Math.abs(value) >= 1000000) {
-                    return 'R$ ' + (value / 1000000).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'M';
-                } else if (Math.abs(value) >= 1000) {
-                    return 'R$ ' + (value / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + 'k';
-                }
+  <div class="chart-grid-2">
+    <div class="chart-card">
+      <div class="card-title"><i data-lucide="pie-chart" style="width:16px;height:16px"></i> Composição do VGV</div>
+      <div class="card-sub">Distribuição entre receitas de lotes e terreno principal</div>
+      <div class="chart-wrap" style="height:280px"><canvas id="chartVGV"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="card-title"><i data-lucide="map-pin" style="width:16px;height:16px"></i> Terrenos Distribuídos aos Sócios</div>
+      <div class="card-sub">14.559 m² reconhecidos em Jan/2024 — R$1.000/m²</div>
+      <div class="chart-wrap" style="height:280px"><canvas id="chartTerrenos"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ANÁLISE NARRATIVA -->
+  <div class="section-title">
+    <i data-lucide="lightbulb" style="color:var(--gold);width:16px;height:16px"></i>
+    <h3>Análise de Performance</h3>
+    <div class="line"></div>
+  </div>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <div class="a-icon gold"><i data-lucide="coins" style="width:20px;height:20px"></i></div>
+      <div>
+        <div class="a-title">Capital Próprio Investido</div>
+        <div class="a-text">Os sócios desembolsaram apenas <strong>R$42.997</strong> em seu pior momento (Jul/2020). Para um projeto que gerou <strong>R$22,15M de lucro</strong>, isso representa ROI de <strong>51.526%</strong> — ou seja, cada real investido retornou R$515 em lucro.</div>
+      </div>
+    </div>
+    <div class="analysis-card">
+      <div class="a-icon green"><i data-lucide="refresh-cw" style="width:20px;height:20px"></i></div>
+      <div>
+        <div class="a-title">Autofinanciamento Total</div>
+        <div class="a-text">O projeto foi <strong>autofinanciado pelas vendas</strong> desde os primeiros meses. A exposição negativa durou apenas <strong>6 meses</strong> (Fev–Jul/2020), com recuperação já em <strong>Ago/2020</strong>. Nunca precisou de aporte expressivo de capital externo.</div>
+      </div>
+    </div>
+    <div class="analysis-card">
+      <div class="a-icon gold"><i data-lucide="map" style="width:20px;height:20px"></i></div>
+      <div>
+        <div class="a-title">Distribuição de Terrenos</div>
+        <div class="a-text">Em <strong>Jan/2024</strong>, foram distribuídos aos sócios <strong>14.559 m² de terrenos</strong> como resultado do empreendimento — incluindo área para Hotel/Casas no Morro (5.724m²), Comercial (3.735m²) e Bangalôs (1.979m²), reconhecidos dentro do fluxo.</div>
+      </div>
+    </div>
+    <div class="analysis-card">
+      <div class="a-icon blue"><i data-lucide="activity" style="width:20px;height:20px"></i></div>
+      <div>
+        <div class="a-title">TIR do Projeto</div>
+        <div class="a-text">A TIR mensal calculada é de <strong>~93%</strong>, tecnicamente elevada pelo baixíssimo capital exposto frente ao retorno. Os indicadores mais representativos são o <strong>ROI de 51.526%</strong> e o <strong>múltiplo de 515x</strong> sobre o capital próprio.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERRENOS TABLE -->
+  <div class="section-title">
+    <i data-lucide="table" style="color:var(--gold);width:16px;height:16px"></i>
+    <h3>Terrenos Distribuídos — Detalhamento</h3>
+    <div class="line"></div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:2rem">
+    <table class="terrenos-table">
+      <thead>
+        <tr>
+          <th>Destinação</th>
+          <th>Área (m²)</th>
+          <th>Distribuição</th>
+          <th>Valor (R$1.000/m²)</th>
+        </tr>
+      </thead>
+      <tbody id="terrenosBody"></tbody>
+      <tfoot>
+        <tr>
+          <td style="font-weight:700;color:var(--gold-light)">TOTAL</td>
+          <td style="font-weight:700;color:var(--gold-light)">14.559,36 m²</td>
+          <td></td>
+          <td style="font-weight:700;color:var(--gold-light)">R$ 14.560.360</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  Gerado por Alfred &nbsp;·&nbsp; Monte Dourado Incorporações &nbsp;·&nbsp; Vila do Chapéu &nbsp;·&nbsp; 2025
+</footer>
+
+<div class="wm">Monte Dourado Incorporações</div>
+
+<script>
+// ===== DATA =====
+const RAW = {"labels":["01/2020","02/2020","03/2020","04/2020","05/2020","06/2020","07/2020","08/2020","09/2020","10/2020","11/2020","12/2020","01/2021","02/2021","03/2021","04/2021","05/2021","06/2021","07/2021","08/2021","09/2021","10/2021","11/2021","12/2021","01/2022","02/2022","03/2022","04/2022","05/2022","06/2022","07/2022","08/2022","09/2022","10/2022","11/2022","12/2022","01/2023","02/2023","03/2023","04/2023","05/2023","06/2023","07/2023","08/2023","09/2023","10/2023","11/2023","12/2023","01/2024","02/2024","03/2024","04/2024","05/2024","06/2024","07/2024","08/2024","09/2024","10/2024","11/2024","12/2024","01/2025","02/2025","03/2025","04/2025","05/2025","06/2025","07/2025","08/2025","09/2025","10/2025","11/2025","12/2025","01/2026","02/2026","03/2026","04/2026","05/2026","06/2026","07/2026","08/2026","09/2026","10/2026","11/2026","12/2026","01/2027","02/2027","03/2027","04/2027","05/2027","06/2027","07/2027","08/2027","09/2027","10/2027","11/2027","12/2027","01/2028","02/2028","03/2028","04/2028","05/2028","06/2028","07/2028","08/2028","09/2028","10/2028","11/2028","12/2028","01/2029","02/2029","03/2029","04/2029","05/2029","06/2029","07/2029","08/2029","09/2029","10/2029","11/2029","12/2029","01/2030","02/2030","03/2030","04/2030","05/2030","06/2030","07/2030","08/2030","09/2030","10/2030","11/2030","12/2030"],"entradas":[0,60000,0,0,0,0,0,460172.37,570407.77,343464.02,82665.81,106557.36,139925.79,384100.56,84605.19,371490.79,417495.55,401216.55,712697.64,382581.51,619807.78,284648.84,258178.84,221674.1,67235.96,984344.93,365268.16,304676.08,290490.59,280446.89,285800.41,229477.87,286778.18,251851.82,359622.44,253040.85,269861.78,362722.47,532328.55,284988.53,298874.26,339987.21,330937.46,338495.5,318631.73,283233.09,328575.06,310166.12,14891453.21,461594.12,431235.36,304521.52,348978.78,374984.57,314819.49,323981.59,315933.28,337940.18,465596.85,331744.6,280224.62,434601.02,286441.91,272014.16,308797.27,451643.3,278872.36,288054.13,247708.64,212986.6,188914.32,175900.46,202896.67,239671.55,173956.48,171438.29,139410.83,118433.21,106205.22,96267.58,91964.86,91964.86,86905.79,83909.55,106070.53,98646.25,84901.27,81240.39,70316.16,64991.64,61167.12,57050.32,59791.94,55596.7,51804.08,47591.88,41573.16,22514.91,16117.03,12527.64,12527.64,12527.64,9163.06,5760.65,5760.65,5760.65,5760.65,5760.65,20760.65,5760.65,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,1338.58,1338.58,1338.58,1338.58,4740.99,1338.58,1338.58,1338.58,1338.58,1338.58,1338.58,1338.58],"saidas":[0,-62100,-19021.35,-10993.7,-2093.7,-3756.79,-5031.5,-12429.26,-38320.43,-75795.57,-8568.3,-17540.71,-89150.98,-276571.73,-78213.72,-129509.83,-269207.78,-61635.71,-274707.02,-451105.58,-545664.48,-477930.35,-567505.96,-742554.49,-392843.24,-1265973.62,-492812.21,-498305.13,-379857.99,-281418.1,-281571.98,-247015.88,-150069.72,-203918.86,-297777.49,-225777.78,-332197.17,-318914.21,-417153.41,-229841.86,-323513.46,-321834,-213100.91,-239767.75,-370388.79,-570431.98,-506219.62,-472211.87,-328190.6,-296859.39,-254485.84,-266406.86,-224991.92,-204395.72,-111659.7,-166622.64,-172536.66,-141824.49,-117797.61,-160744.57,-142669.79,-132358.37,-132290.77,-68293.85,-45710.34,-231674.59,-27486.47,-56249.82,-25510.02,-20236.39,-22557.3,-20378.55,-13822.04,-6288.42,-6470.43,-6220.43,-6220.43,-6220.43,-6220.43,-6220.43,-6220.43,-5904.8,-6220.43,-6043.38,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,-315.63,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fluxo":[0,-2100,-19021.35,-10993.7,-2093.7,-3756.79,-5031.5,447743.11,532087.34,267668.45,74097.51,89016.65,50774.81,107528.83,6391.47,241980.96,148287.77,339580.84,437990.62,-68524.07,74143.3,-193281.51,-309327.12,-520880.39,-325607.28,-281628.69,-127544.05,-193629.05,-89367.4,-971.21,4228.43,-17538.01,136708.46,47932.96,61844.95,27263.07,-62335.39,43808.26,115175.14,55146.67,-24639.2,18153.21,117836.55,98727.75,-51757.06,-287198.89,-177644.56,-162045.75,14563262.61,164734.73,176749.52,38114.66,123986.86,170588.85,203159.79,157358.95,143396.62,196115.69,347799.24,171000.03,137554.83,302242.65,154151.14,203720.31,263086.93,219968.71,251385.89,231804.31,222198.62,192750.21,166357.02,155521.91,189074.63,233383.13,167486.05,165217.86,133190.4,112212.78,99984.79,90047.15,85744.43,86060.06,80685.36,77866.17,105754.9,98330.62,84585.64,80924.76,70000.53,64676.01,60851.49,56734.69,59476.31,55281.07,51488.45,47276.25,41257.53,22199.28,15801.4,12212.01,12212.01,12212.01,8847.43,5760.65,5760.65,5760.65,5760.65,5760.65,20760.65,5760.65,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,3468.98,1338.58,1338.58,1338.58,1338.58,4740.99,1338.58,1338.58,1338.58,1338.58,1338.58,1338.58,1338.58],"fluxoAcumulado":[0,-2100,-21121.35,-32115.05,-34208.75,-37965.54,-42997.04,404746.07,936833.41,1204501.86,1278599.37,1367616.02,1418390.83,1525919.66,1532311.13,1774292.09,1922579.86,2262160.7,2700151.32,2631627.25,2705770.55,2512489.04,2203161.92,1682281.53,1356674.25,1075045.56,947501.51,753872.46,664505.06,663533.85,667762.28,650224.27,786932.73,834865.69,896710.64,923973.71,861638.32,905446.58,1020621.72,1075768.39,1051129.19,1069282.4,1187118.95,1285846.7,1234089.64,946890.75,769246.19,607200.44,15170463.05,15335197.78,15511947.3,15550061.96,15674048.82,15844637.67,16047797.46,16205156.41,16348553.03,16544668.72,16892467.96,17063467.99,17201022.82,17503265.47,17657416.61,17861136.92,18124223.85,18344192.56,18595578.45,18827382.76,19049581.38,19242331.59,19408688.61,19564210.52,19753285.15,19986668.28,20154154.33,20319372.19,20452562.59,20564775.37,20664760.16,20754807.31,20840551.74,20926611.8,21007297.16,21085163.33,21190918.23,21289248.85,21373834.49,21454759.25,21524759.78,21589435.79,21650287.28,21707021.97,21766498.28,21821779.35,21873267.8,21920544.05,21961801.58,21984000.86,21999802.26,22012014.27,22024226.28,22036438.29,22045285.72,22051046.37,22056807.02,22062567.67,22068328.32,22074088.97,22094849.62,22100610.27,22104079.25,22107548.23,22111017.21,22114486.19,22117955.17,22121424.15,22124893.13,22128362.11,22131831.09,22135300.07,22136638.65,22137977.23,22139315.81,22140654.39,22145395.38,22146733.96,22148072.54,22149411.12,22150749.7,22152088.28,22153426.86,22154765.44],"indicadores":{"vgv":38867092.72,"vgvTerreno":22500000,"vgvTotal":61367092.72,"lucro":22154765.44,"exposicaoMaxima":-42997.04,"custoTotal":16712327.28,"receitaTotal":38867092.72,"roi":51526,"tirMensal":93.4,"multiplo":515,"margem":57.0},"terrenos":[{"nome":"Morro (Hotel/Casas)","area":5724.85,"valor":5724850},{"nome":"Comercial","area":3735.97,"valor":3735970},{"nome":"Bangalôs / Refúgio","area":1979.54,"valor":1979540},{"nome":"Terrenos Sócios","area":3120.0,"valor":3120000}]};
+
+// ===== UTILS =====
+const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
+const fmtBRLk = (v) => {
+  if(Math.abs(v)>=1e6) return 'R$ '+(v/1e6).toFixed(2).replace('.',',')+'M';
+  if(Math.abs(v)>=1e3) return 'R$ '+(v/1e3).toFixed(1).replace('.',',')+'k';
+  return fmtBRL(v);
+};
+
+// ===== FILTER STATE =====
+let filterFrom = 0;
+let filterTo = RAW.labels.length - 1;
+
+function getYears() {
+  const years = [...new Set(RAW.labels.map(l => l.split('/')[1]))];
+  return years;
+}
+
+function labelToIndex(year, isEnd) {
+  if(isEnd) {
+    let last = -1;
+    RAW.labels.forEach((l,i) => { if(l.endsWith('/'+year)) last=i; });
+    return last;
+  } else {
+    return RAW.labels.findIndex(l => l.endsWith('/'+year));
+  }
+}
+
+function initFilters() {
+  const years = getYears();
+  const fromSel = document.getElementById('yearFrom');
+  const toSel = document.getElementById('yearTo');
+  years.forEach(y => {
+    fromSel.innerHTML += `<option value="${y}">${y}</option>`;
+    toSel.innerHTML += `<option value="${y}">${y}</option>`;
+  });
+  toSel.value = years[years.length-1];
+  fromSel.addEventListener('change', applyFilter);
+  toSel.addEventListener('change', applyFilter);
+  updateFilterInfo();
+}
+
+function applyFilter() {
+  const fy = document.getElementById('yearFrom').value;
+  const ty = document.getElementById('yearTo').value;
+  filterFrom = labelToIndex(fy, false);
+  filterTo = labelToIndex(ty, true);
+  if(filterFrom > filterTo) { filterFrom = 0; filterTo = RAW.labels.length-1; }
+  updateFilterInfo();
+  updateCharts();
+}
+
+function resetFilter() {
+  const years = getYears();
+  document.getElementById('yearFrom').value = years[0];
+  document.getElementById('yearTo').value = years[years.length-1];
+  applyFilter();
+}
+
+function updateFilterInfo() {
+  const n = filterTo - filterFrom + 1;
+  document.getElementById('filterInfo').textContent = `${n} períodos selecionados (${RAW.labels[filterFrom]} → ${RAW.labels[filterTo]})`;
+}
+
+function sliced(arr) { return arr.slice(filterFrom, filterTo+1); }
+
+// ===== CHART DEFAULTS =====
+Chart.defaults.color = '#9A9080';
+Chart.defaults.borderColor = 'rgba(218,165,32,0.1)';
+Chart.defaults.font.family = 'Inter';
+
+const GOLD = '#DAA520';
+const GOLD_L = '#FFD700';
+const GREEN = '#00C49F';
+const RED = '#FF6B6B';
+const BLUE = '#60A5FA';
+
+// ===== CHART 1: FLUXO MENSAL =====
+let chartFluxo;
+function buildFluxo() {
+  const ctx = document.getElementById('chartFluxo').getContext('2d');
+  const labels = sliced(RAW.labels);
+  const entradas = sliced(RAW.entradas);
+  const saidas = sliced(RAW.saidas).map(v => Math.abs(v));
+  const fluxo = sliced(RAW.fluxo);
+
+  // Jan2024 highlight index
+  const jan24idx = labels.indexOf('01/2024');
+
+  const gradE = ctx.createLinearGradient(0,0,0,1);
+  const gradS = ctx.createLinearGradient(0,0,0,1);
+
+  chartFluxo = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Entradas',
+          data: entradas,
+          backgroundColor: labels.map((l,i) => l==='01/2024' ? 'rgba(218,165,32,0.85)' : 'rgba(0,196,159,0.65)'),
+          borderColor: labels.map((l,i) => l==='01/2024' ? GOLD_L : GREEN),
+          borderWidth: labels.map((l,i) => l==='01/2024' ? 2 : 1),
+          borderRadius: 3,
+          order: 2
+        },
+        {
+          label: 'Saídas',
+          data: saidas,
+          backgroundColor: 'rgba(255,107,107,0.55)',
+          borderColor: RED,
+          borderWidth: 1,
+          borderRadius: 3,
+          order: 3
+        },
+        {
+          label: 'Fluxo Líquido',
+          data: fluxo,
+          type: 'line',
+          borderColor: GOLD,
+          backgroundColor: 'transparent',
+          pointRadius: fluxo.map((v,i) => labels[i]==='01/2024' ? 6 : 2),
+          pointBackgroundColor: fluxo.map((v,i) => labels[i]==='01/2024' ? GOLD_L : GOLD),
+          borderWidth: 2,
+          tension: 0.3,
+          order: 1,
+          yAxisID: 'y'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: '#9A9080', boxWidth: 12, font: { size: 11 } }
+        },
+        tooltip: {
+          backgroundColor: '#1A1A1A',
+          borderColor: 'rgba(218,165,32,0.3)',
+          borderWidth: 1,
+          titleColor: GOLD_L,
+          bodyColor: '#D0C8B8',
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${fmtBRLk(ctx.raw)}`
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { maxTicksLimit: 16, font: { size: 10 }, maxRotation: 45 },
+          grid: { display: false }
+        },
+        y: {
+          ticks: {
+            callback: v => fmtBRLk(v),
+            font: { size: 10 }
+          }
+        }
+      }
+    }
+  });
+}
+
+// ===== CHART 2: ACUMULADO =====
+let chartAcum;
+function buildAcumulado() {
+  const ctx = document.getElementById('chartAcumulado').getContext('2d');
+  const labels = sliced(RAW.labels);
+  const acum = sliced(RAW.fluxoAcumulado);
+
+  const gradFill = ctx.createLinearGradient(0, 0, 0, 300);
+  gradFill.addColorStop(0, 'rgba(218,165,32,0.3)');
+  gradFill.addColorStop(1, 'rgba(218,165,32,0.01)');
+
+  const minIdx = acum.indexOf(Math.min(...acum));
+  const jan24 = labels.indexOf('01/2024');
+
+  chartAcum = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Caixa Acumulado',
+        data: acum,
+        borderColor: GOLD,
+        backgroundColor: gradFill,
+        fill: true,
+        tension: 0.3,
+        borderWidth: 2.5,
+        pointRadius: acum.map((v,i) => (i===minIdx || labels[i]==='08/2020' || labels[i]==='01/2024') ? 6 : 0),
+        pointBackgroundColor: acum.map((v,i) => {
+          if(i===minIdx) return RED;
+          if(labels[i]==='08/2020') return GREEN;
+          if(labels[i]==='01/2024') return GOLD_L;
+          return GOLD;
+        }),
+        pointBorderColor: '#111',
+        pointBorderWidth: 2,
+        pointRadius: acum.map((v,i) => (i===minIdx || labels[i]==='08/2020' || labels[i]==='01/2024') ? 7 : 0),
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1A1A1A',
+          borderColor: 'rgba(218,165,32,0.3)',
+          borderWidth: 1,
+          titleColor: GOLD_L,
+          bodyColor: '#D0C8B8',
+          callbacks: {
+            label: ctx => {
+              let lbl = ` Acumulado: ${fmtBRLk(ctx.raw)}`;
+              if(labels[ctx.dataIndex]==='07/2020') lbl += ' ← Pior momento';
+              if(labels[ctx.dataIndex]==='08/2020') lbl += ' ← Payback';
+              if(labels[ctx.dataIndex]==='01/2024') lbl += ' ← Terrenos distribuídos';
+              return lbl;
             }
-            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+          }
         }
+      },
+      scales: {
+        x: { ticks: { maxTicksLimit: 14, font:{size:10}, maxRotation:45 }, grid:{display:false} },
+        y: { ticks: { callback: v => fmtBRLk(v), font:{size:10} } }
+      }
+    }
+  });
+}
 
-        function formatNumber(value) {
-            return value.toLocaleString('pt-BR');
+// ===== CHART 3: VGV DONUT =====
+function buildVGV() {
+  const ctx = document.getElementById('chartVGV').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['VGV Receitas (lotes+terrenos dist.)', 'VGV Terreno Principal'],
+      datasets: [{
+        data: [38867092.72, 22500000],
+        backgroundColor: [GOLD, 'rgba(218,165,32,0.3)'],
+        borderColor: ['#111'],
+        borderWidth: 3,
+        hoverOffset: 10
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '65%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: '#9A9080', boxWidth: 12, font:{size:11}, padding:16 }
+        },
+        tooltip: {
+          backgroundColor: '#1A1A1A',
+          borderColor: 'rgba(218,165,32,0.3)',
+          borderWidth: 1,
+          titleColor: GOLD_L,
+          bodyColor: '#D0C8B8',
+          callbacks: {
+            label: ctx => ` ${ctx.label}: ${fmtBRLk(ctx.raw)} (${(ctx.raw/61367092.72*100).toFixed(1)}%)`
+          }
         }
+      }
+    }
+  });
+}
 
-        // Initialize Lucide icons
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            initCharts();
-            initFilter();
-        });
+// ===== CHART 4: TERRENOS BAR =====
+function buildTerrenos() {
+  const ctx = document.getElementById('chartTerrenos').getContext('2d');
+  const t = RAW.terrenos;
+  const grad = ctx.createLinearGradient(0,0,400,0);
+  grad.addColorStop(0, '#B8860B');
+  grad.addColorStop(1, '#FFD700');
 
-        // Chart instances
-        let cashFlowChart, accumulatedChart, vgvChart, landChart;
-        let currentMaxYear = 2030;
-
-        // Filter data by year
-        function filterDataByYear(maxYear) {
-            const maxIndex = DATA.labels.findIndex(label => {
-                const [month, year] = label.split('/');
-                return parseInt(year) > maxYear;
-            });
-
-            const endIndex = maxIndex === -1 ? DATA.labels.length : maxIndex;
-
-            return {
-                labels: DATA.labels.slice(0, endIndex),
-                entradas: DATA.entradas.slice(0, endIndex),
-                saidas: DATA.saidas.slice(0, endIndex),
-                fluxo: DATA.fluxo.slice(0, endIndex),
-                fluxoAcumulado: DATA.fluxoAcumulado.slice(0, endIndex)
-            };
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: t.map(x=>x.nome),
+      datasets: [{
+        label: 'Valor (R$)',
+        data: t.map(x=>x.valor),
+        backgroundColor: [
+          'rgba(218,165,32,0.9)', 'rgba(218,165,32,0.7)',
+          'rgba(218,165,32,0.5)', 'rgba(218,165,32,0.35)'
+        ],
+        borderColor: GOLD,
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1A1A1A',
+          borderColor: 'rgba(218,165,32,0.3)',
+          borderWidth: 1,
+          titleColor: GOLD_L,
+          bodyColor: '#D0C8B8',
+          callbacks: {
+            label: ctx => ` ${fmtBRL(ctx.raw)} · ${t[ctx.dataIndex].area.toLocaleString('pt-BR')} m²`
+          }
         }
+      },
+      scales: {
+        x: { ticks: { callback: v => fmtBRLk(v), font:{size:10} } },
+        y: { ticks: { font:{size:11} } }
+      }
+    }
+  });
+}
 
-        // Chart.js global defaults
-        Chart.defaults.color = '#8A8A8A';
-        Chart.defaults.font.family = 'Inter, sans-serif';
-        Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(26, 26, 26, 0.95)';
-        Chart.defaults.plugins.tooltip.borderColor = '#B8860B';
-        Chart.defaults.plugins.tooltip.borderWidth = 1;
-        Chart.defaults.plugins.tooltip.cornerRadius = 8;
-        Chart.defaults.plugins.tooltip.padding = 12;
-        Chart.defaults.plugins.tooltip.titleFont = { size: 13, weight: '600' };
-        Chart.defaults.plugins.tooltip.bodyFont = { size: 12 };
+// ===== UPDATE ON FILTER =====
+function updateCharts() {
+  const labels = sliced(RAW.labels);
+  const entradas = sliced(RAW.entradas);
+  const saidas = sliced(RAW.saidas).map(v=>Math.abs(v));
+  const fluxo = sliced(RAW.fluxo);
+  const acum = sliced(RAW.fluxoAcumulado);
 
-        function initCharts() {
-            initCashFlowChart();
-            initAccumulatedChart();
-            initVGVChart();
-            initLandChart();
-        }
+  // Update chartFluxo
+  chartFluxo.data.labels = labels;
+  chartFluxo.data.datasets[0].data = entradas;
+  chartFluxo.data.datasets[0].backgroundColor = labels.map(l=>l==='01/2024'?'rgba(218,165,32,0.85)':'rgba(0,196,159,0.65)');
+  chartFluxo.data.datasets[0].borderColor = labels.map(l=>l==='01/2024'?GOLD_L:GREEN);
+  chartFluxo.data.datasets[0].borderWidth = labels.map(l=>l==='01/2024'?2:1);
+  chartFluxo.data.datasets[1].data = saidas;
+  chartFluxo.data.datasets[2].data = fluxo;
+  chartFluxo.data.datasets[2].pointRadius = fluxo.map((_,i)=>labels[i]==='01/2024'?6:2);
+  chartFluxo.update();
 
-        function initCashFlowChart() {
-            const ctx = document.getElementById('cashFlowChart').getContext('2d');
-            const filteredData = filterDataByYear(currentMaxYear);
+  // Update chartAcum
+  const minIdx = acum.indexOf(Math.min(...acum));
+  chartAcum.data.labels = labels;
+  chartAcum.data.datasets[0].data = acum;
+  chartAcum.data.datasets[0].pointRadius = acum.map((_,i)=>(i===minIdx||labels[i]==='08/2020'||labels[i]==='01/2024')?7:0);
+  chartAcum.data.datasets[0].pointBackgroundColor = acum.map((_,i)=>{
+    if(i===minIdx) return RED;
+    if(labels[i]==='08/2020') return GREEN;
+    if(labels[i]==='01/2024') return GOLD_L;
+    return GOLD;
+  });
+  chartAcum.update();
+}
 
-            // Reduce data points for better visualization (show every 3rd month)
-            const step = 3;
-            const reducedLabels = filteredData.labels.filter((_, i) => i % step === 0);
-            const reducedEntradas = filteredData.entradas.filter((_, i) => i % step === 0);
-            const reducedSaidas = filteredData.saidas.filter((_, i) => i % step === 0).map(v => Math.abs(v));
-            const reducedFluxo = filteredData.fluxo.filter((_, i) => i % step === 0);
+// ===== TERRENOS TABLE =====
+function buildTerrenosTable() {
+  const tbody = document.getElementById('terrenosBody');
+  const maxArea = Math.max(...RAW.terrenos.map(t=>t.area));
+  RAW.terrenos.forEach(t => {
+    const pct = (t.area / maxArea * 100).toFixed(0);
+    tbody.innerHTML += `
+      <tr>
+        <td>${t.nome}</td>
+        <td>
+          <div class="area-bar">
+            <span style="min-width:65px">${t.area.toLocaleString('pt-BR')} m²</span>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        </td>
+        <td style="color:var(--text-dim);font-size:0.8rem">${pct}% do total</td>
+        <td class="val">${fmtBRL(t.valor)}</td>
+      </tr>
+    `;
+  });
+}
 
-            cashFlowChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: reducedLabels,
-                    datasets: [
-                        {
-                            label: 'Entradas',
-                            data: reducedEntradas,
-                            backgroundColor: 'rgba(0, 196, 159, 0.8)',
-                            borderColor: '#00C49F',
-                            borderWidth: 1,
-                            borderRadius: 4,
-                            barPercentage: 0.6,
-                            categoryPercentage: 0.8
-                        },
-                        {
-                            label: 'Saídas',
-                            data: reducedSaidas,
-                            backgroundColor: 'rgba(255, 107, 107, 0.8)',
-                            borderColor: '#FF6B6B',
-                            borderWidth: 1,
-                            borderRadius: 4,
-                            barPercentage: 0.6,
-                            categoryPercentage: 0.8
-                        },
-                        {
-                            label: 'Fluxo Líquido',
-                            data: reducedFluxo,
-                            type: 'line',
-                            borderColor: '#DAA520',
-                            backgroundColor: 'transparent',
-                            borderWidth: 2,
-                            pointBackgroundColor: '#DAA520',
-                            pointBorderColor: '#FFD700',
-                            pointBorderWidth: 1,
-                            pointRadius: 0,
-                            pointHoverRadius: 5,
-                            tension: 0.3,
-                            yAxisID: 'y'
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'index',
-                        intersect: false
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                title: (items) => `Período: ${items[0].label}`,
-                                label: (item) => {
-                                    const value = item.raw;
-                                    return `${item.dataset.label}: ${formatCurrency(value)}`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: {
-                                display: false
-                            },
-                            ticks: {
-                                maxRotation: 45,
-                                minRotation: 45,
-                                font: { size: 10 }
-                            }
-                        },
-                        y: {
-                            grid: {
-                                color: 'rgba(90, 90, 90, 0.3)'
-                            },
-                            ticks: {
-                                callback: (value) => formatCurrency(value, true),
-                                font: { size: 10 }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function initAccumulatedChart() {
-            const ctx = document.getElementById('accumulatedChart').getContext('2d');
-            const filteredData = filterDataByYear(currentMaxYear);
-
-            // Reduce data points
-            const step = 2;
-            const reducedLabels = filteredData.labels.filter((_, i) => i % step === 0);
-            const reducedAcumulado = filteredData.fluxoAcumulado.filter((_, i) => i % step === 0);
-
-            // Find special points
-            const minIndex = filteredData.fluxoAcumulado.indexOf(Math.min(...filteredData.fluxoAcumulado));
-            const paybackIndex = filteredData.fluxoAcumulado.findIndex(v => v > 0);
-
-            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-            gradient.addColorStop(0, 'rgba(218, 165, 32, 0.4)');
-            gradient.addColorStop(1, 'rgba(218, 165, 32, 0.02)');
-
-            accumulatedChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: reducedLabels,
-                    datasets: [{
-                        label: 'Fluxo Acumulado',
-                        data: reducedAcumulado,
-                        borderColor: '#DAA520',
-                        backgroundColor: gradient,
-                        borderWidth: 2,
-                        fill: true,
-                        tension: 0.3,
-                        pointRadius: 0,
-                        pointHoverRadius: 6,
-                        pointBackgroundColor: '#FFD700',
-                        pointBorderColor: '#DAA520',
-                        pointBorderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                title: (items) => `Período: ${items[0].label}`,
-                                label: (item) => `Acumulado: ${formatCurrency(item.raw)}`
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: {
-                                display: false
-                            },
-                            ticks: {
-                                maxRotation: 45,
-                                minRotation: 45,
-                                font: { size: 9 },
-                                maxTicksLimit: 12
-                            }
-                        },
-                        y: {
-                            grid: {
-                                color: 'rgba(90, 90, 90, 0.3)'
-                            },
-                            ticks: {
-                                callback: (value) => formatCurrency(value, true),
-                                font: { size: 10 }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function initVGVChart() {
-            const ctx = document.getElementById('vgvChart').getContext('2d');
-
-            vgvChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['VGV Receitas', 'VGV Terreno Principal'],
-                    datasets: [{
-                        data: [DATA.indicadores.vgv, DATA.indicadores.vgvTerreno],
-                        backgroundColor: [
-                            '#DAA520',
-                            '#B8860B'
-                        ],
-                        borderColor: '#1A1A1A',
-                        borderWidth: 3,
-                        hoverOffset: 10
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '65%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                padding: 20,
-                                usePointStyle: true,
-                                pointStyle: 'circle',
-                                font: { size: 12 }
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: (item) => {
-                                    const total = item.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((item.raw / total) * 100).toFixed(1);
-                                    return `${item.label}: ${formatCurrency(item.raw)} (${percentage}%)`;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function initLandChart() {
-            const ctx = document.getElementById('landChart').getContext('2d');
-
-            const labels = DATA.terrenos.map(t => t.nome);
-            const areas = DATA.terrenos.map(t => t.area);
-            const valores = DATA.terrenos.map(t => t.valor);
-
-            landChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'Valor (R$)',
-                        data: valores,
-                        backgroundColor: [
-                            'rgba(255, 215, 0, 0.8)',
-                            'rgba(218, 165, 32, 0.8)',
-                            'rgba(184, 134, 11, 0.8)',
-                            'rgba(139, 101, 8, 0.8)'
-                        ],
-                        borderColor: [
-                            '#FFD700',
-                            '#DAA520',
-                            '#B8860B',
-                            '#8B6508'
-                        ],
-                        borderWidth: 1,
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                title: (items) => items[0].label,
-                                label: (item) => {
-                                    const terreno = DATA.terrenos[item.dataIndex];
-                                    return [
-                                        `Valor: ${formatCurrency(terreno.valor)}`,
-                                        `Área: ${formatNumber(terreno.area)} m²`
-                                    ];
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: {
-                                color: 'rgba(90, 90, 90, 0.3)'
-                            },
-                            ticks: {
-                                callback: (value) => formatCurrency(value, true),
-                                font: { size: 10 }
-                            }
-                        },
-                        y: {
-                            grid: {
-                                display: false
-                            },
-                            ticks: {
-                                font: { size: 11 }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function updateCharts() {
-            const filteredData = filterDataByYear(currentMaxYear);
-
-            // Update Cash Flow Chart
-            const step = 3;
-            const reducedLabels = filteredData.labels.filter((_, i) => i % step === 0);
-            const reducedEntradas = filteredData.entradas.filter((_, i) => i % step === 0);
-            const reducedSaidas = filteredData.saidas.filter((_, i) => i % step === 0).map(v => Math.abs(v));
-            const reducedFluxo = filteredData.fluxo.filter((_, i) => i % step === 0);
-
-            cashFlowChart.data.labels = reducedLabels;
-            cashFlowChart.data.datasets[0].data = reducedEntradas;
-            cashFlowChart.data.datasets[1].data = reducedSaidas;
-            cashFlowChart.data.datasets[2].data = reducedFluxo;
-            cashFlowChart.update('active');
-
-            // Update Accumulated Chart
-            const step2 = 2;
-            const reducedLabels2 = filteredData.labels.filter((_, i) => i % step2 === 0);
-            const reducedAcumulado = filteredData.fluxoAcumulado.filter((_, i) => i % step2 === 0);
-
-            accumulatedChart.data.labels = reducedLabels2;
-            accumulatedChart.data.datasets[0].data = reducedAcumulado;
-            accumulatedChart.update('active');
-        }
-
-        function initFilter() {
-            const slider = document.getElementById('yearFilter');
-            const currentYearDisplay = document.getElementById('currentYear');
-
-            slider.addEventListener('input', (e) => {
-                currentMaxYear = parseInt(e.target.value);
-                currentYearDisplay.textContent = `Até ${currentMaxYear}`;
-                updateCharts();
-            });
-        }
-    </script>
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  initFilters();
+  buildFluxo();
+  buildAcumulado();
+  buildVGV();
+  buildTerrenos();
+  buildTerrenosTable();
+});
+</script>
 </body>
 </html>
